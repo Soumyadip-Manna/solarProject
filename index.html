@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-flex">
+        <h1>Calculate a weight of an Object on a Planet</h1>
+        <form id="item-form">
+          <input
+            type="text"
+            id="item-input"
+            placeholder="Mass in kilogram"
+            required
+          />
+          <div class="form-controls">
+            <select id="planets" name="planets" required>
+              <option value="none" disable selected>--Select planet--</option>
+              <option value="mercury">Mercury</option>
+              <option value="venus">Venus</option>
+              <option value="earth">Earth</option>
+              <option value="mars">Mars</option>
+              <option value="jupiter">Jupiter</option>
+              <option value="saturn">Saturn</option>
+              <option value="uranus">Uranus</option>
+              <option value="neptune">Neptune</option>
+              <option value="pluto">Pluto</option>
+              <option value="moon">Moon</option>
+            </select>
+          </div>
+          <button class="btn">Calculate Weight</button>
+        </form>
+      </div>
+    </header>
+    <!-- Main -->
+    <main>
+      <div class="container main-flex">
+        <div class="flex-item image">
+          <img alt="" src="" />
+        </div>
+        <div class="flex-item description">
+          <p>
+            The weight of the object on
+            <span class="planet-title"></span>
+          </p>
+          <div class="circle"></div>
+        </div>
+      </div>
+    </main>
+    <!-- Others -->
+    <div class="mass-required container-sm">mass is required</div>
+    <div class="planet-required container-sm">
+      You didn't choose a planet yet
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

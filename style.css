@@ -1,0 +1,248 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary-color: #4891ff;
+  --light-color: #f4f4f6;
+  --dark-color: #111;
+  --dark-light: rgba(255, 255, 255, 0.214);
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #fff;
+  background: #fff url('./images/galaxy.gif');
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.container-sm {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.container-lg {
+  max-width: 1440px;
+}
+
+.header-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+h1 {
+  color: #fff;
+  font-size: 3.2rem;
+  margin-bottom: 25px;
+}
+p {
+  font-size: 1.7rem;
+  font-weight: lighter;
+  text-align: center;
+}
+
+#item-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+input,
+select {
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  border-radius: 5px;
+  color: #333;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 1.2rem;
+  border-radius: 5px;
+  cursor: pointer;
+  background: var(--dark-light);
+  border: 0;
+  color: #fff;
+}
+
+main {
+  margin-top: 60px;
+}
+
+.main-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  gap: 20px;
+}
+
+.flex-item {
+  width: 50%;
+}
+
+.image {
+  width: 400px;
+}
+
+.description {
+  display: none;
+  background: var(--dark-light);
+  border-radius: 5px;
+  color: white;
+  width: 60%;
+  height: 250px;
+  padding: 1rem;
+}
+
+.planet-title {
+  font-weight: bold;
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.203);
+  color: #fff;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 20px auto;
+}
+
+.mass-required,
+.planet-required {
+  display: none;
+  background: var(--dark-light);
+  border-radius: 4px;
+  font-size: 1.5rem;
+  padding: 15px 70px;
+  text-align: center;
+  margin-top: 20px;
+  animation: myAnim 3s ease 0s 1 normal forwards;
+}
+
+.visible {
+  display: block;
+}
+
+/* @animations */
+@keyframes myAnim {
+  0% {
+    animation-timing-function: ease-in;
+    opacity: 1;
+    transform: translateY(45px);
+  }
+
+  24% {
+    opacity: 1;
+  }
+
+  40% {
+    animation-timing-function: ease-in;
+    transform: translateY(24px);
+  }
+
+  65% {
+    animation-timing-function: ease-in;
+    transform: translateY(12px);
+  }
+
+  82% {
+    animation-timing-function: ease-in;
+    transform: translateY(6px);
+  }
+
+  93% {
+    animation-timing-function: ease-in;
+    transform: translateY(4px);
+  }
+
+  25%,
+  55%,
+  75%,
+  87% {
+    animation-timing-function: ease-out;
+    transform: translateY(0px);
+  }
+
+  100% {
+    animation-timing-function: ease-out;
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+/* Media Quaries */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 3rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 992px) {
+  h1 {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+  #item-form {
+    flex-direction: column;
+  }
+
+  input,
+  button,
+  .form-controls {
+    width: 100%;
+  }
+  .form-controls select {
+    width: 100%;
+  }
+
+  .main-flex {
+    flex-direction: column;
+  }
+
+  .flex-item {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  img {
+    width: 100%;
+    padding: 5px 10px;
+  }
+
+  .mass-required,
+  .planet-required {
+    border: 1px solid red;
+    padding: 15px 20px;
+    margin: 10px;
+  }
+}
